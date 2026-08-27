@@ -1,3 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The knot bag by Made &amp; Measured. One silhouette, cut and sewn by hand — choose the cloth, the lining and the fringe.">
+<meta name="theme-color" content="#F4F4F2">
 <title>Made &amp; Measured</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,9 +66,17 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--accent);outline-o
 
 @media (max-width:820px){
   .word{top:18px;left:20px;gap:10px} .word img{height:30px} .word .wm{font-size:10.5px;letter-spacing:.2em}
-  .icons{left:20px;bottom:22px}
-  .opts{width:min(78vw,360px);gap:18px}
-  .fab{width:38px;height:38px} .dot{width:22px;height:22px}
+  .icons{left:20px;bottom:20px}
+  /* the panel lands in the middle band: clear of the bag above and the icons below */
+  .opts{top:auto;bottom:13%;right:0;left:0;height:auto;width:100%;
+        justify-content:center;align-items:center;text-align:center;gap:16px;padding:0 22px}
+  .grp{align-items:center;width:100%;max-width:340px}
+  .grp .head{justify-content:center;gap:12px}
+  .grid{justify-content:center}
+  .foot{align-items:center;width:100%;max-width:340px;padding-top:16px}
+  .order{width:100%;max-width:280px}
+  .fab{width:33px;height:33px} .dot{width:23px;height:23px}
+  .grid{gap:6px}
 }
 @media (prefers-reduced-motion:reduce){ .bag,.opts{transform:none!important} .opts{opacity:1!important} }
 </style>
@@ -156,6 +171,8 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--accent);outline-o
   var fabl=[].slice.call(document.querySelectorAll('.fabl'));
   var fril=[].slice.call(document.querySelectorAll('.fril'));
   var cue=document.getElementById('cue');
+  var narrow=matchMedia('(max-width:820px)');
+  narrow.addEventListener('change',function(){paint();});
   var TURN_END=0.55, MOVE_END=0.82;
   var sel={fab:'cow',fri:'bead'}, tick=false;
 
@@ -183,7 +200,12 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--accent);outline-o
 
     var e=ease(clamp((p-TURN_END)/(MOVE_END-TURN_END)));
     if(!reduce){
-      bag.style.transform='translate3d('+(-e*19)+'vw,0,0) scale('+(1-0.29*e)+')';
+      if(narrow.matches){
+        // phone: the bag lifts into the top band, the panel still arrives from the right
+        bag.style.transform='translate3d(0,'+(-e*20)+'vh,0) scale('+(1-0.52*e)+')';
+      } else {
+        bag.style.transform='translate3d('+(-e*19)+'vw,0,0) scale('+(1-0.29*e)+')';
+      }
       opts.style.transform='translate3d('+((1-e)*118)+'%,0,0)';
     }
     opts.style.opacity=e;
@@ -209,3 +231,5 @@ a:focus-visible,button:focus-visible{outline:1.5px solid var(--accent);outline-o
   paint();
 })();
 </script>
+</head>
+</html>
