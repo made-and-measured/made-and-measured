@@ -617,7 +617,7 @@ html.hb .word{top:58px!important}.word{transition:top .25s ease}
         <div class="foot">
           <div class="price"><span id="pr">$125</span> &nbsp;<em>&middot; sewn to order, 2&ndash;3 weeks</em></div>
           <div class="ship">$7.95 US shipping &middot; or free local pickup</div>
-          <p class="xmas">Order by Sun, Nov 22 for Christmas delivery</p>
+          <p class="xmas">Limited holiday edition</p>
           <div class="size">About 15&Prime; tall &middot; fits a phone, wallet &amp; keys &middot; <button class="ask" type="button" id="sizebtn">See size</button></div>
           <button class="order" type="button">Place the order</button>
           <p class="maker">Each bag is cut and sewn by hand by Ericka in San Diego, California.</p>
@@ -1187,4 +1187,4 @@ function place(){if(mq.matches){if(h.nextSibling!==f){f.parentNode.insertBefore(
 place();(mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place));})();</script>
 <style>@media (max-width:820px){.word{transition:top .25s ease,background .3s,box-shadow .3s,padding .3s}html.scr .word{background:rgba(245,242,236,.94);padding:7px 14px 7px 10px;margin-left:-10px;border-radius:999px;box-shadow:0 4px 14px -6px rgba(20,18,15,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}}</style>
 <script>(function(){function f(){document.documentElement.classList.toggle('scr',scrollY>innerHeight*0.5);}addEventListener('scroll',f,{passive:true});f();})();</script>
-</html>
+<style>.xmas{display:none}html.holi-on .xmas{display:block}</style><script>(function(){var b=document.getElementById('holibtn');if(!b)return;function u(){document.documentElement.classList.toggle('holi-on',b.classList.contains('on'));}new MutationObserver(u).observe(b,{attributes:true,attributeFilter:['class']});u();})();</script></html>
