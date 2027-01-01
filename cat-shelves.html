@@ -46,10 +46,11 @@ legend{padding:0;margin-bottom:12px;font-weight:600}
 .opt input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
 .stack{display:grid;gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fabs{display:flex;flex-wrap:wrap;gap:10px}
-.fabs .opt span{width:64px;height:64px;padding:0;background-size:cover;background-position:center;border-color:transparent}
-.fabs .blank{width:64px;height:64px;border:1.5px dashed #8b847a}
-.hint{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.fabs{display:grid;grid-template-columns:repeat(5,minmax(0,76px));gap:10px}
+.fabs .opt span{aspect-ratio:1;min-height:0;padding:0;background-size:cover;background-position:center;border:0}
+.fabs .opt input:checked+span{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+.fabs .opt .soon{border:1.5px dashed #8b847a;justify-content:center;text-align:center;font-size:13px;line-height:1.25}
+.hint{margin:12px 0 0;font-size:14px;color:var(--muted)}
 .field{display:block;margin-top:10px}.field input{display:block;width:100%;margin-top:6px;min-height:48px;padding:0 14px;font:inherit;border:1.5px solid #8b847a;border-radius:0;background:#fffdf9;color:var(--ink)}
 .buy{border-top:1px solid var(--line);padding-top:22px;display:grid;gap:14px}
 .sum{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
@@ -131,8 +132,14 @@ var PRODUCTS=[
   {name:'Shelf, cushion and bolster',detail:'The full set, with a tufted bolster pillow', price:275, deposit:150, photos:SHELF_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.'},
   {name:'Cubby with a cat window',   detail:'Comes with two cushions and a pillow',       price:375, deposit:200, photos:[], size:''}
 ];
-// one line per fabric, for example: {name:'Leopard', photo:'assets/fabric-leopard.jpg'},
+// one line per fabric. To change a picture, replace the file in assets/ or its name here.
+// An empty photo shows a dashed "photo soon" square that shoppers can still pick.
 var FABRICS=[
+  {name:'Leopard',         photo:'assets/fabric-leopard.jpg'},
+  {name:'Geometric Denim', photo:'assets/fabric-geometric-denim.jpg'},
+  {name:'Chartreuse',      photo:'assets/fabric-chartreuse.jpg'},
+  {name:'Rainbow Tie-Dye', photo:'assets/fabric-rainbow-tie-dye.jpg'},
+  {name:'Cat Tapestry',    photo:''}
 ];
 /* ---- end of the part to edit ---- */
 (function(){
@@ -142,8 +149,7 @@ var FABRICS=[
     var x=radio('product',i,i===1), a=document.createElement('div'), d=document.createElement('small'), b=document.createElement('b');
     a.textContent=p.name; d.textContent=p.detail; a.append(d); b.textContent='$'+p.price; x[1].append(a,b); $('products').append(x[0]);
   });
-  FABRICS.forEach(function(f,i){ var x=radio('fabric',i,i===0); x[2].setAttribute('aria-label',f.name); x[1].style.backgroundImage='url("'+f.photo+'")'; $('fabs').append(x[0]); });
-  if(!FABRICS.length) for(var n=0;n<4;n++){ var e=document.createElement('div'); e.className='blank'; $('fabs').append(e); }
+  FABRICS.forEach(function(f,i){ var x=radio('fabric',i,i===0); x[2].setAttribute('aria-label',f.name); if(f.photo) x[1].style.backgroundImage='url("'+f.photo+'")'; else { x[1].className='soon'; x[1].textContent='Photo soon'; } $('fabs').append(x[0]); });
   function val(n){ var r=form.elements[n]; return r?r.value:''; }
   var shown=null;
   function gallery(p){
@@ -157,7 +163,7 @@ var FABRICS=[
     if(shown!==p){ shown=p; gallery(p); }
     $('price').textContent='$'+p.price;
     $('split').textContent='$'+p.deposit+' deposit to start, then $'+(p.price-p.deposit)+' plus shipping before it ships.';
-    $('fabhint').textContent=f?f.name:'Fabric photos go here.';
+    $('fabhint').textContent=f?f.name:'';
     $('sizehint').textContent=p.size; $('sizehint').hidden=!p.size;
     $('stainbox').hidden=val('stain')!=='Another color'; $('sizebox').hidden=val('size')!=='Custom';
   }
