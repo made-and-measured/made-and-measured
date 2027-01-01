@@ -24,10 +24,14 @@
 <link rel="stylesheet" href="assets/site.css">
 <style>
 .shop{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);gap:56px;max-width:1360px;margin:0 auto;padding:12px 40px 64px;align-items:start}
-.stage{position:sticky;top:20px;background:var(--sage);height:min(680px,calc(100svh - 110px));min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gallery{position:sticky;top:20px;min-width:0}
+.stage{background:var(--sage);height:min(680px,calc(100svh - 230px));min-height:400px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .stage img{width:100%;height:100%;object-fit:cover}
-.stage img.drawn{object-fit:contain;padding:6%}
-.todo{position:absolute;left:16px;top:16px;background:var(--paper);font-size:13px;padding:4px 10px}
+.capt{margin:10px 0;font-size:14px;color:var(--muted);min-height:1.5em}
+.thumbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.thumbs button{padding:0;border:0;background:none;cursor:pointer;aspect-ratio:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
 .empty{padding:0 24px;text-align:center;font-size:18px;color:var(--forest)}
 .panel{display:flex;flex-direction:column;gap:28px}
 .panel h1{font-size:clamp(40px,4.4vw,60px)}
@@ -59,7 +63,9 @@ legend{padding:0;margin-bottom:12px;font-weight:600}
 [hidden]{display:none!important}
 @media (max-width:900px){
   .shop{grid-template-columns:1fr;gap:28px;padding:0 20px 48px}
-  .stage{position:relative;top:0;height:64vw;min-height:250px;max-height:480px;margin:0 -20px}
+  .gallery{position:static}
+  .stage{height:86vw;min-height:0;max-height:560px;margin:0 -20px}
+  .thumbs{display:flex;overflow-x:auto;margin:0 -20px;padding:4px 20px}.thumbs button{flex:0 0 64px}
   .terms>div{padding:48px 20px;grid-template-columns:1fr;gap:26px}
 }
 </style>
@@ -71,7 +77,7 @@ legend{padding:0;margin-bottom:12px;font-weight:600}
 </header>
 <main>
 <div class="shop">
-  <div class="stage" id="stage"><img id="shot" alt="" width="900" height="520"><p class="empty" id="empty" hidden>Cubby photo goes here</p><span class="todo" id="todo">Drawing, photo to come</span></div>
+  <div class="gallery"><div class="stage"><img id="shot" alt="" width="1300" height="1300"><p class="empty" id="empty" hidden>Photo coming soon</p></div><p class="capt" id="capt" aria-live="polite"></p><div class="thumbs" id="thumbs"></div></div>
   <form class="panel" id="order">
     <div><h1>made to be <em>napped on.</em></h1>
     <p class="lead">I make each one by hand to fit your space and your cat, so you get to pick the size, fabric, and stain color!</p></div>
@@ -110,10 +116,20 @@ legend{padding:0;margin-bottom:12px;font-weight:600}
 </footer>
 <script>
 /* ---- EDIT HERE: prices, photos and fabrics ---- */
+var SHELF_PHOTOS=[
+  ['assets/shelf-set-angle.jpg','The full set, with the bolster'],
+  ['assets/shelf-set-front.jpg','The full set from the front'],
+  ['assets/shelf-set-side.jpg','The full set from the side'],
+  ['assets/shelf-cushion-label.jpg','Piped box cushion'],
+  ['assets/shelf-bracket.jpg','Gold metal brackets'],
+  ['assets/shelf-zipper.jpg','Zippered cushion cover'],
+  ['assets/shelf-strips.jpg','Strips hold the cushion to the shelf']
+];
+// photos: a list of [file, caption]. An empty list shows a "photo coming soon" spot.
 var PRODUCTS=[
-  {name:'Shelf and cushion',         detail:'Wall shelf with a fitted cushion',                 price:225, deposit:150, photo:'assets/shelf-drawing.webp',     drawn:true, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.'},
-  {name:'Shelf, cushion and bolster',detail:'The full set, with a tufted bolster pillow',       price:275, deposit:150, photo:'assets/shelf-drawing-set.webp', drawn:true, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.'},
-  {name:'Cubby with a cat window',   detail:'Comes with two cushions and a pillow',             price:375, deposit:200, photo:'',                              drawn:false,size:''}
+  {name:'Shelf and cushion',         detail:'Wall shelf with a fitted cushion',           price:225, deposit:150, photos:SHELF_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.', note:'Pictured with the bolster, which comes with the full set.'},
+  {name:'Shelf, cushion and bolster',detail:'The full set, with a tufted bolster pillow', price:275, deposit:150, photos:SHELF_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.'},
+  {name:'Cubby with a cat window',   detail:'Comes with two cushions and a pillow',       price:375, deposit:200, photos:[], size:''}
 ];
 // one line per fabric, for example: {name:'Leopard', photo:'assets/fabric-leopard.jpg'},
 var FABRICS=[
@@ -123,16 +139,22 @@ var FABRICS=[
   var $=function(id){return document.getElementById(id);}, form=$('order');
   function radio(name,i,checked){ var l=document.createElement('label'); l.className='opt'; var r=document.createElement('input'); r.type='radio'; r.name=name; r.value=i; r.checked=checked; var s=document.createElement('span'); l.append(r,s); return [l,s,r]; }
   PRODUCTS.forEach(function(p,i){
-    var x=radio('product',i,i===0), a=document.createElement('div'), d=document.createElement('small'), b=document.createElement('b');
+    var x=radio('product',i,i===1), a=document.createElement('div'), d=document.createElement('small'), b=document.createElement('b');
     a.textContent=p.name; d.textContent=p.detail; a.append(d); b.textContent='$'+p.price; x[1].append(a,b); $('products').append(x[0]);
   });
   FABRICS.forEach(function(f,i){ var x=radio('fabric',i,i===0); x[2].setAttribute('aria-label',f.name); x[1].style.backgroundImage='url("'+f.photo+'")'; $('fabs').append(x[0]); });
   if(!FABRICS.length) for(var n=0;n<4;n++){ var e=document.createElement('div'); e.className='blank'; $('fabs').append(e); }
   function val(n){ var r=form.elements[n]; return r?r.value:''; }
+  var shown=null;
+  function gallery(p){
+    var has=p.photos.length>0, t=$('thumbs'); t.textContent=''; $('shot').hidden=!has; $('empty').hidden=has; $('capt').textContent='';
+    function show(n){ $('shot').src=p.photos[n][0]; $('shot').alt=p.photos[n][1]; $('capt').textContent=(n===0&&p.note)||p.photos[n][1]; [].forEach.call(t.children,function(b,m){ b.setAttribute('aria-pressed',m===n); }); }
+    p.photos.forEach(function(ph,n){ var b=document.createElement('button'), im=document.createElement('img'); b.type='button'; im.src=ph[0]; im.alt=ph[1]; b.append(im); b.addEventListener('click',function(){ show(n); }); t.append(b); });
+    if(has) show(0);
+  }
   function paint(){
     var p=PRODUCTS[val('product')], f=FABRICS.length?FABRICS[val('fabric')]:null;
-    $('shot').hidden=!p.photo; $('empty').hidden=!!p.photo; $('todo').hidden=!p.drawn;
-    if(p.photo){ $('shot').src=p.photo; $('shot').alt=p.name; $('shot').className=p.drawn?'drawn':''; }
+    if(shown!==p){ shown=p; gallery(p); }
     $('price').textContent='$'+p.price;
     $('split').textContent='$'+p.deposit+' deposit to start, then $'+(p.price-p.deposit)+' plus shipping before it ships.';
     $('fabhint').textContent=f?f.name:'Fabric photos go here.';
