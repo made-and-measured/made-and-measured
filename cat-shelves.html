@@ -34,7 +34,8 @@
 .thumbs button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
 .empty{padding:0 24px;text-align:center;font-size:18px;color:var(--forest)}
 .panel{display:flex;flex-direction:column;gap:28px}
-.panel h1{font-size:clamp(40px,4.4vw,60px)}
+.panel h1{font-size:clamp(34px,3.9vw,54px)}
+.panel h1 em{display:block}
 .lead{margin:14px 0 0;font-size:17px;color:var(--muted);max-width:46ch}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{padding:0;margin-bottom:12px;font-weight:600}
@@ -80,7 +81,7 @@ legend{padding:0;margin-bottom:12px;font-weight:600}
 <div class="shop">
   <div class="gallery"><div class="stage"><img id="shot" alt="" width="1300" height="1300"><p class="empty" id="empty" hidden>Photo coming soon</p></div><p class="capt" id="capt" aria-live="polite"></p><div class="thumbs" id="thumbs"></div></div>
   <form class="panel" id="order">
-    <div><h1>made to be <em>napped on.</em></h1>
+    <div><h1>made by hand. <em>meant to be napped on.</em></h1>
     <p class="lead">I make each one by hand to fit your space and your cat, so you get to pick the size, fabric, and stain color!</p></div>
     <fieldset><legend>What you&rsquo;d like</legend><div class="stack" id="products"></div></fieldset>
     <fieldset><legend>Cushion fabric</legend><div class="fabs" id="fabs"></div><p class="hint" id="fabhint"></p></fieldset>
