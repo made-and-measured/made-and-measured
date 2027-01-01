@@ -132,11 +132,15 @@ var SET_PHOTOS=[
   ['assets/shelf-set-side.jpg','The full set from the side'],
   ['assets/shelf-cushion-label.jpg','Piped box cushion']
 ].concat(DETAILS);
+// to change the cubby picture, replace assets/cubby.jpg. '1/1' shows a photo as a square.
+var CUBBY_PHOTOS=[
+  ['assets/cubby.jpg','The cubby with its two cushions and pillow, shown in a gray checkered fabric','1/1']
+];
 // photos: a list of [file, caption]. An empty list shows a "photo coming soon" spot.
 var PRODUCTS=[
   {name:'Shelf and cushion',         detail:'Wall shelf with a fitted cushion',           price:225, deposit:150, photos:SHELF_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.'},
   {name:'Shelf, cushion and bolster',detail:'The full set, with a tufted bolster pillow', price:275, deposit:150, photos:SET_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.'},
-  {name:'Cubby with a cat window',   detail:'Comes with two cushions and a pillow',       price:375, deposit:200, photos:[], size:''}
+  {name:'Cubby with a cat window',   detail:'Comes with two cushions and a pillow',       price:375, deposit:200, photos:CUBBY_PHOTOS, size:''}
 ];
 // one line per fabric. To change a picture, replace the file in assets/ or its name here.
 // An empty photo shows a dashed "photo soon" square that shoppers can still pick.
@@ -159,8 +163,8 @@ var FABRICS=[
   function val(n){ var r=form.elements[n]; return r?r.value:''; }
   var shown=null;
   function gallery(p){
-    var has=p.photos.length>0, t=$('thumbs'); t.textContent=''; $('shot').hidden=!has; $('empty').hidden=has; $('capt').textContent='';
-    function show(n){ $('shot').src=p.photos[n][0]; $('shot').alt=p.photos[n][1]; $('capt').textContent=p.photos[n][1]; [].forEach.call(t.children,function(b,m){ b.setAttribute('aria-pressed',m===n); }); }
+    var has=p.photos.length>0, t=$('thumbs'); t.textContent=''; $('shot').hidden=!has; $('empty').hidden=has; $('capt').textContent=''; $('shot').parentNode.style.aspectRatio=''; t.hidden=p.photos.length<2;
+    function show(n){ $('shot').src=p.photos[n][0]; $('shot').alt=p.photos[n][1]; $('shot').parentNode.style.aspectRatio=p.photos[n][2]||''; $('capt').textContent=p.photos[n][1]; [].forEach.call(t.children,function(b,m){ b.setAttribute('aria-pressed',m===n); }); }
     p.photos.forEach(function(ph,n){ var b=document.createElement('button'), im=document.createElement('img'); b.type='button'; im.src=ph[0]; im.alt=ph[1]; b.append(im); b.addEventListener('click',function(){ show(n); }); t.append(b); });
     if(has) show(0);
   }
