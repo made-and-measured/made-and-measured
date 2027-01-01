@@ -25,7 +25,7 @@
 <style>
 .shop{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);gap:56px;max-width:1360px;margin:0 auto;padding:12px 40px 64px;align-items:start}
 .gallery{position:sticky;top:20px;min-width:0}
-.stage{background:var(--sage);height:min(680px,calc(100svh - 230px));min-height:400px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage{background:var(--sage);aspect-ratio:5/4;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .stage img{width:100%;height:100%;object-fit:cover}
 .capt{margin:10px 0;font-size:14px;color:var(--muted);min-height:1.5em}
 .thumbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
@@ -65,7 +65,7 @@ legend{padding:0;margin-bottom:12px;font-weight:600}
 @media (max-width:900px){
   .shop{grid-template-columns:1fr;gap:28px;padding:0 20px 48px}
   .gallery{position:static}
-  .stage{height:86vw;min-height:0;max-height:560px;margin:0 -20px}
+  .stage{margin:0 -20px}
   .thumbs{display:flex;overflow-x:auto;margin:0 -20px;padding:4px 20px}.thumbs button{flex:0 0 64px}
   .terms>div{padding:48px 20px;grid-template-columns:1fr;gap:26px}
 }
@@ -117,19 +117,25 @@ legend{padding:0;margin-bottom:12px;font-weight:600}
 </footer>
 <script>
 /* ---- EDIT HERE: prices, photos and fabrics ---- */
-var SHELF_PHOTOS=[
-  ['assets/shelf-set-angle.jpg','The full set, with the bolster'],
-  ['assets/shelf-set-front.jpg','The full set from the front'],
-  ['assets/shelf-set-side.jpg','The full set from the side'],
-  ['assets/shelf-cushion-label.jpg','Piped box cushion'],
+var DETAILS=[
   ['assets/shelf-bracket.jpg','Gold metal brackets'],
   ['assets/shelf-zipper.jpg','Zippered cushion cover'],
   ['assets/shelf-strips.jpg','Strips hold the cushion to the shelf']
 ];
+var SHELF_PHOTOS=[
+  ['assets/shelf-cushion-only.jpg','The shelf with its cushion'],
+  ['assets/shelf-cushion-close.jpg','Piped box cushion, held in by wooden ends']
+].concat(DETAILS);
+var SET_PHOTOS=[
+  ['assets/shelf-set-angle.jpg','The full set, with the bolster'],
+  ['assets/shelf-set-front.jpg','The full set from the front'],
+  ['assets/shelf-set-side.jpg','The full set from the side'],
+  ['assets/shelf-cushion-label.jpg','Piped box cushion']
+].concat(DETAILS);
 // photos: a list of [file, caption]. An empty list shows a "photo coming soon" spot.
 var PRODUCTS=[
-  {name:'Shelf and cushion',         detail:'Wall shelf with a fitted cushion',           price:225, deposit:150, photos:SHELF_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.', note:'Pictured with the bolster, which comes with the full set.'},
-  {name:'Shelf, cushion and bolster',detail:'The full set, with a tufted bolster pillow', price:275, deposit:150, photos:SHELF_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.'},
+  {name:'Shelf and cushion',         detail:'Wall shelf with a fitted cushion',           price:225, deposit:150, photos:SHELF_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.'},
+  {name:'Shelf, cushion and bolster',detail:'The full set, with a tufted bolster pillow', price:275, deposit:150, photos:SET_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.'},
   {name:'Cubby with a cat window',   detail:'Comes with two cushions and a pillow',       price:375, deposit:200, photos:[], size:''}
 ];
 // one line per fabric. To change a picture, replace the file in assets/ or its name here.
@@ -154,7 +160,7 @@ var FABRICS=[
   var shown=null;
   function gallery(p){
     var has=p.photos.length>0, t=$('thumbs'); t.textContent=''; $('shot').hidden=!has; $('empty').hidden=has; $('capt').textContent='';
-    function show(n){ $('shot').src=p.photos[n][0]; $('shot').alt=p.photos[n][1]; $('capt').textContent=(n===0&&p.note)||p.photos[n][1]; [].forEach.call(t.children,function(b,m){ b.setAttribute('aria-pressed',m===n); }); }
+    function show(n){ $('shot').src=p.photos[n][0]; $('shot').alt=p.photos[n][1]; $('capt').textContent=p.photos[n][1]; [].forEach.call(t.children,function(b,m){ b.setAttribute('aria-pressed',m===n); }); }
     p.photos.forEach(function(ph,n){ var b=document.createElement('button'), im=document.createElement('img'); b.type='button'; im.src=ph[0]; im.alt=ph[1]; b.append(im); b.addEventListener('click',function(){ show(n); }); t.append(b); });
     if(has) show(0);
   }
