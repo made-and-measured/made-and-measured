@@ -25,35 +25,36 @@
 <style>
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
 .lead{position:relative;text-align:center;font-size:clamp(34px,4vw,56px);line-height:1;padding:2px 20px 24px}
-main{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr}
-.door{display:flex;flex-direction:column;text-decoration:none;min-width:0;min-height:520px;color:var(--paper)}
-.pic{flex:1 1 0;min-height:0;position:relative;overflow:hidden;background:var(--sage)}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.bags .pic img{object-position:50% 55%}
-.shelves .pic img{object-position:50% 68%}
-.door:hover .pic img{transform:scale(1.025)}
-.say{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 20px;padding:32px 40px 36px;background:var(--ink)}
+/* two tall panels side by side at every width. Each picture is between 0.46 and 0.8 as wide as it is tall,
+   so the whole bag (handle to fringe) and the whole shelf always show */
+main{--w:min(50vw,max(450px,calc((100vh - 200px)*.8)));--w:min(50vw,max(450px,calc((100svh - 200px)*.8)));--h:calc(var(--w)/.8);display:grid;grid-template-columns:var(--w) var(--w);justify-content:center}
+.door{display:flex;flex-direction:column;text-decoration:none;min-width:0;color:var(--paper);container-type:inline-size}
+.pic{height:var(--h);position:relative;overflow:hidden;background:var(--sage)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bags .pic img{object-position:57% 100%}
+.shelves .pic img{object-position:50% 54%}
+.say{flex:1;display:flex;align-items:center;justify-content:space-between;gap:16px 20px;padding:22px 32px 24px;background:var(--ink)}
 .shelves .say{background:var(--forest)}
-.say h2{font-size:clamp(30px,3.1vw,46px)}
+.say h2{font-size:clamp(28px,6.2cqw,44px)}
 .say h2 em{display:block}
-.say p{margin:8px 0 0}
-.say .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.say p{margin:6px 0 0}
+.say .btn{background:var(--paper);color:var(--ink);border-color:var(--paper);flex:none}
+.door:hover .btn{background:transparent;color:var(--paper)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* always two tall panels side by side, on phones too */
+@media (min-width:901px){.lead{margin-top:-62px;padding-bottom:18px;font-size:44px;pointer-events:none}.foot{margin-top:auto}}
+@media (min-width:901px){@container (max-width:520px){.say h2 span{display:block}}}
 @media (max-width:900px){
-  .door{min-height:500px}
+  main{--w:50vw;--h:clamp(62.5vw,calc(100vh - 380px),108vw);--h:clamp(62.5vw,calc(100svh - 380px),108vw)}
   .say{flex-direction:column;align-items:flex-start;padding:22px 24px 26px}
 }
 @media (max-width:640px){.say h2 span{display:block}}
 @media (max-width:519px){
-  .door{min-height:max(440px,calc(100svh - 225px))}
+  main{--h:clamp(80vw,calc(100vh - 415px),108vw);--h:clamp(80vw,calc(100svh - 415px),108vw)}
   .lead{font-size:36px;padding:4px 14px 18px}
   .say{gap:14px;padding:18px 14px 22px}
   .say h2{font-size:27px}.say p{font-size:15px;line-height:1.35}
   .say .btn{width:100%;padding:0 8px;letter-spacing:.1em;font-size:11.5px}
-  .shelves .pic img{object-position:92% 68%}
 }
-@media (prefers-reduced-motion:reduce){.pic img{transition:none;transform:none!important}}
 </style>
 </head>
 <body>
@@ -64,11 +65,11 @@ main{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr}
 <h1 class="lead">made by hand.<span class="vh"> Knot bags and cat shelves by Made &amp; Measured</span></h1>
 <main>
   <a class="door bags" href="bags.html">
-    <div class="pic"><img src="assets/bag-door.jpg" alt="A cowhide print knot bag with red beaded fringe, held up in front of green palm leaves" width="900" height="1200"></div>
+    <div class="pic"><img src="assets/bag-door.jpg" alt="A leopard and paisley knot bag with long white beaded fringe, held up on the beach at sunset" width="1500" height="2000"></div>
     <div class="say"><div><h2><em>meant to be <span>carried.</span></em></h2><p>Knot bags from $125</p></div><span class="btn cap">Shop bags</span></div>
   </a>
   <a class="door shelves" href="cat-shelves.html">
-    <div class="pic"><img src="assets/shelf-door.jpg" alt="A pine cat shelf on a wall, with a leopard print cushion and a rose velvet bolster" width="1200" height="1600"></div>
+    <div class="pic"><img src="assets/shelf-door.jpg" alt="A pine cat shelf on a wall, with a leopard print cushion and a rose velvet bolster" width="1310" height="2830"></div>
     <div class="say"><div><h2><em>meant to be <span>napped on.</span></em></h2><p>Cat shelves from $225</p></div><span class="btn cap">Shop shelves</span></div>
   </a>
 </main>
