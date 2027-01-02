@@ -117,7 +117,7 @@ legend{padding:0;margin-bottom:12px;font-weight:600}
 </main>
 <footer class="foot">
   <p>Every shelf is built and sewn by hand by Ericka in San Diego, California.</p>
-  <div><a href="mailto:madeandmeasuredhome@gmail.com">Email</a><a href="https://www.instagram.com/madeandmeasured.studio/" target="_blank" rel="noopener">Instagram</a></div>
+  <div><a href="mailto:hello@mademeasured.studio">Email</a><a href="https://www.instagram.com/madeandmeasured.studio/" target="_blank" rel="noopener">Instagram</a></div>
 </footer>
 <script>
 /* ---- EDIT HERE: prices, photos and fabrics ---- */
@@ -224,7 +224,7 @@ var STAINS=[
     var p=PRODUCTS[val('product')], f=FABRICS.length?FABRICS[val('fabric')]:null;
     var note=function(v,id){ var t=$(id).value.trim(); return v+(t&&!$(id).closest('.field').hidden?': '+t:''); };
     var body=['Hi Ericka, I\u2019d like to order:','',p.name+' ($'+p.price+' plus shipping)'].concat(f?['Fabric: '+f.name]:[],['Piping: '+note(PIPING[val('piping')].name,'pipenote')],['Stain: '+STAINS[val('stain')].name],['Brackets: '+note(BRACKETS[val('bracket')].name,'bracknote')],['Size: '+note(val('size'),'sizenote'),'Zip code: '+$('zip').value.trim(),'','About my cat and my space:','']).join('\r\n');
-    location.href='mailto:madeandmeasuredhome@gmail.com?subject='+encodeURIComponent('Cat shelf order: '+p.name)+'&body='+encodeURIComponent(body);
+    location.href='mailto:hello@mademeasured.studio?subject='+encodeURIComponent('Cat shelf order: '+p.name)+'&body='+encodeURIComponent(body);
   });
 })();
 </script>
