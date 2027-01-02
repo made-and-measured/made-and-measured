@@ -147,12 +147,17 @@ var SHELF_FACTS=[
   'The cushion cover comes off and is washable.',
   'The pair of brackets holds up to 80 lbs together. Mount them into wall studs, or use anchors rated for the shelf plus your cat.'
 ];
+var CUBBY_FACTS=[
+  'Velcro holds the cushions in place.',
+  'The cushion covers come off and are washable.',
+  'The pair of brackets holds up to 80 lbs together. Mount them into wall studs, or use anchors rated for the cubby plus your cat.'
+];
 // photos: a list of [file, caption]. An empty list shows a "photo coming soon" spot.
-// facts: the details to show. brackets:true shows the bracket color choice.
+// facts: the details to show. brackets: the color in its photos, which gets an "as pictured" note ('' for none).
 var PRODUCTS=[
-  {name:'Shelf and cushion',         detail:'Wall shelf with a fitted cushion',           price:225, deposit:150, photos:SHELF_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.', facts:SHELF_FACTS, brackets:true},
-  {name:'Shelf, cushion and bolster',detail:'The full set, with a tufted bolster pillow', price:275, deposit:150, photos:SET_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.', facts:SHELF_FACTS, brackets:true},
-  {name:'Cubby with a cat window',   detail:'Comes with two cushions and a pillow',       price:375, deposit:200, photos:CUBBY_PHOTOS, size:''}
+  {name:'Shelf and cushion',         detail:'Wall shelf with a fitted cushion',           price:225, deposit:150, photos:SHELF_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.', facts:SHELF_FACTS, brackets:'Gold'},
+  {name:'Shelf, cushion and bolster',detail:'The full set, with a tufted bolster pillow', price:275, deposit:150, photos:SET_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.', facts:SHELF_FACTS, brackets:'Gold'},
+  {name:'Cubby with a cat window',   detail:'Comes with two cushions and a pillow',       price:375, deposit:200, photos:CUBBY_PHOTOS, size:'', facts:CUBBY_FACTS, brackets:''}
 ];
 // one line per fabric. To change a picture, replace the file in assets/ or its name here.
 // An empty photo shows a dashed "photo soon" square that shoppers can still pick.
@@ -171,7 +176,7 @@ var PIPING=[
 ];
 // bracket colors, no extra charge. The one with other:true asks shoppers to type a color.
 var BRACKETS=[
-  {name:'Gold',  color:'#C6AC5E', note:'as pictured'},
+  {name:'Gold',  color:'#C6AC5E'},
   {name:'Black', color:'#1B1A19'},
   {name:'White', color:'#FFFFFF'},
   {name:'Other color', other:true}
@@ -208,7 +213,7 @@ var STAINS=[
     $('price').textContent='$'+p.price;
     $('split').textContent='$'+p.deposit+' deposit to start, then $'+(p.price-p.deposit)+' plus shipping before it ships.';
     $('fabhint').textContent=f?f.name:'';
-    var k=BRACKETS[val('bracket')]; $('brackset').hidden=!p.brackets; $('brackhint').textContent=k.name+(k.note?', '+k.note:''); $('brackbox').hidden=!k.other;
+    var k=BRACKETS[val('bracket')]; $('brackhint').textContent=k.name+(p.brackets===k.name?', as pictured':''); $('brackbox').hidden=!k.other;
     var c=PIPING[val('piping')]; $('pipehint').textContent=c.name; $('pipebox').hidden=!c.other;
     $('sizehint').textContent=p.size; $('sizehint').hidden=!p.size;
     var w=STAINS[val('stain')]; $('stainhint').textContent=w.name+(w.note?', '+w.note:''); $('sizebox').hidden=val('size')!=='Custom';
@@ -218,7 +223,7 @@ var STAINS=[
     ev.preventDefault();
     var p=PRODUCTS[val('product')], f=FABRICS.length?FABRICS[val('fabric')]:null;
     var note=function(v,id){ var t=$(id).value.trim(); return v+(t&&!$(id).closest('.field').hidden?': '+t:''); };
-    var body=['Hi Ericka, I\u2019d like to order:','',p.name+' ($'+p.price+' plus shipping)'].concat(f?['Fabric: '+f.name]:[],['Piping: '+note(PIPING[val('piping')].name,'pipenote')],['Stain: '+STAINS[val('stain')].name],p.brackets?['Brackets: '+note(BRACKETS[val('bracket')].name,'bracknote')]:[],['Size: '+note(val('size'),'sizenote'),'Zip code: '+$('zip').value.trim(),'','About my cat and my space:','']).join('\r\n');
+    var body=['Hi Ericka, I\u2019d like to order:','',p.name+' ($'+p.price+' plus shipping)'].concat(f?['Fabric: '+f.name]:[],['Piping: '+note(PIPING[val('piping')].name,'pipenote')],['Stain: '+STAINS[val('stain')].name],['Brackets: '+note(BRACKETS[val('bracket')].name,'bracknote')],['Size: '+note(val('size'),'sizenote'),'Zip code: '+$('zip').value.trim(),'','About my cat and my space:','']).join('\r\n');
     location.href='mailto:madeandmeasuredhome@gmail.com?subject='+encodeURIComponent('Cat shelf order: '+p.name)+'&body='+encodeURIComponent(body);
   });
 })();

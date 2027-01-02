@@ -59,11 +59,12 @@ main{--h:clamp(36vw,calc(100vh - 300px),62.5vw);--h:clamp(36vw,calc(100svh - 300
   .lead{padding:2px 14px 14px}
   .bags .pic{height:calc(var(--h) + 16px)}.shelves .pic{height:calc(var(--h) - 16px)}  /* the bag is taller, so it gets a little more */
   .bags .pic img{object-position:50% 50%}
-  .shelves .pic img{object-position:50% 57%}
+  .shelves .pic img{object-position:50% 58.5%}
   .say{flex-direction:row;align-items:center;gap:10px;padding:12px 16px 14px}
   .say h2{font-size:clamp(17px,8.6vw - 9px,27px);white-space:nowrap}.say h2 span{display:inline}.say p{margin:2px 0 0;font-size:14px}
   .say .btn{width:auto;min-height:44px;padding:0 14px}
 }
+@media (max-width:340px){.say .btn{padding:0 9px}}
 </style>
 </head>
 <body>
