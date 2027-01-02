@@ -53,6 +53,17 @@ main{--h:clamp(36vw,calc(100vh - 300px),62.5vw);--h:clamp(36vw,calc(100svh - 300
   .say h2{font-size:27px}.say p{font-size:15px;line-height:1.35}
   .say .btn{width:100%;padding:0 8px;letter-spacing:.1em;font-size:11.5px}
 }
+/* phones: two wide panels, bags on top and cat shelves below, both on the first screen */
+@media (max-width:480px){
+  main{--h:clamp(46vw,calc((100vh - 290px)/2),68vw);--h:clamp(46vw,calc((100svh - 290px)/2),68vw);grid-template-columns:1fr}
+  .lead{padding:2px 14px 14px}
+  .bags .pic{height:calc(var(--h) + 16px)}.shelves .pic{height:calc(var(--h) - 16px)}  /* the bag is taller, so it gets a little more */
+  .bags .pic img{object-position:50% 50%}
+  .shelves .pic img{object-position:50% 57%}
+  .say{flex-direction:row;align-items:center;gap:10px;padding:12px 16px 14px}
+  .say h2{font-size:clamp(17px,8.6vw - 9px,27px);white-space:nowrap}.say h2 span{display:inline}.say p{margin:2px 0 0;font-size:14px}
+  .say .btn{width:auto;min-height:44px;padding:0 14px}
+}
 </style>
 </head>
 <body>
