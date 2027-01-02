@@ -173,9 +173,9 @@ var PIPING=[
   {name:'Dusty Rose Velvet',  photo:'assets/piping-dusty-rose.jpg'},
   {name:'Other color',        other:true}
 ];
-// bracket colors, no extra charge. The one with other:true asks shoppers to type a color.
+// bracket colors, no extra charge. photo is optional and covers the plain color. The one with other:true asks shoppers to type a color.
 var BRACKETS=[
-  {name:'Gold',  color:'#C6AC5E'},
+  {name:'Gold',  color:'#C2A45E', photo:'assets/bracket-gold.jpg'},
   {name:'Black', color:'#1B1A19'},
   {name:'White', color:'#FFFFFF'},
   {name:'Other color', other:true}
@@ -196,7 +196,7 @@ var STAINS=[
   });
   FABRICS.forEach(function(f,i){ var x=radio('fabric',i,i===0); x[2].setAttribute('aria-label',f.name); if(f.photo) x[1].style.backgroundImage='url("'+f.photo+'")'; else { x[1].className='soon'; x[1].textContent='Photo soon'; } $('fabs').append(x[0]); });
   PIPING.forEach(function(c,i){ var x=radio('piping',i,i===0); x[2].setAttribute('aria-label',c.name); if(c.photo) x[1].style.backgroundImage='url("'+c.photo+'")'; else { x[1].className='soon'; x[1].textContent=c.name; } $('pipes').append(x[0]); });
-  BRACKETS.forEach(function(c,i){ var x=radio('bracket',i,i===0); x[2].setAttribute('aria-label',c.name); if(c.other){ x[1].className='soon'; x[1].textContent=c.name; } else { x[1].style.backgroundColor=c.color; x[1].style.border='1px solid var(--line)'; } $('bracks').append(x[0]); });
+  BRACKETS.forEach(function(c,i){ var x=radio('bracket',i,i===0); x[2].setAttribute('aria-label',c.name); if(c.other){ x[1].className='soon'; x[1].textContent=c.name; } else { x[1].style.backgroundColor=c.color; if(c.photo) x[1].style.backgroundImage='url('+c.photo+')'; x[1].style.border='1px solid var(--line)'; } $('bracks').append(x[0]); });
   STAINS.forEach(function(c,i){ var x=radio('stain',i,i===0); x[2].setAttribute('aria-label',c.name); x[1].style.backgroundImage='url("'+c.photo+'")'; $('stains').append(x[0]); });
   function val(n){ var r=form.elements[n]; return r?r.value:''; }
   var shown=null;
