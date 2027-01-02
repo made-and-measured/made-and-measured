@@ -28,7 +28,7 @@
 .stage{background:var(--sage);aspect-ratio:5/4;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .stage img{width:100%;height:100%;object-fit:cover}
 .capt{margin:10px 0;font-size:14px;color:var(--muted);min-height:1.5em}
-.thumbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
 .thumbs button{padding:0;border:0;background:none;cursor:pointer;aspect-ratio:1}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .thumbs button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
@@ -85,6 +85,8 @@ legend{padding:0;margin-bottom:12px;font-weight:600}
     <p class="lead">I make each one by hand to fit your space and your cat, so you get to pick the size, fabric, and stain color!</p></div>
     <fieldset><legend>What you&rsquo;d like</legend><div class="stack" id="products"></div></fieldset>
     <fieldset><legend>Cushion fabric</legend><div class="fabs" id="fabs"></div><p class="hint" id="fabhint"></p></fieldset>
+    <fieldset id="pipeset"><legend>Piping color</legend><div class="fabs" id="pipes"></div><p class="hint" id="pipehint"></p>
+      <label class="field" id="pipebox" hidden>Which color?<input type="text" id="pipenote" autocomplete="off"></label></fieldset>
     <fieldset><legend>Wood stain</legend><div class="two">
       <label class="opt"><input type="radio" name="stain" value="Honey pine, as pictured" checked><span>Honey pine</span></label>
       <label class="opt"><input type="radio" name="stain" value="Another color"><span>Another color</span></label></div>
@@ -142,7 +144,7 @@ var CUBBY_PHOTOS=[
 var PRODUCTS=[
   {name:'Shelf and cushion',         detail:'Wall shelf with a fitted cushion',           price:225, deposit:150, photos:SHELF_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.'},
   {name:'Shelf, cushion and bolster',detail:'The full set, with a tufted bolster pillow', price:275, deposit:150, photos:SET_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.'},
-  {name:'Cubby with a cat window',   detail:'Comes with two cushions and a pillow',       price:375, deposit:200, photos:CUBBY_PHOTOS, size:''}
+  {name:'Cubby with a cat window',   detail:'Comes with two cushions and a pillow',       price:375, deposit:200, photos:CUBBY_PHOTOS, size:'', piping:false}
 ];
 // one line per fabric. To change a picture, replace the file in assets/ or its name here.
 // An empty photo shows a dashed "photo soon" square that shoppers can still pick.
@@ -153,6 +155,12 @@ var FABRICS=[
   {name:'Rainbow Tie-Dye', photo:'assets/fabric-rainbow-tie-dye.jpg'},
   {name:'Cat Tapestry',    photo:'assets/fabric-cat-tapestry.jpg'}
 ];
+// the trim around the cushion edge. The one with other:true asks shoppers to type a color.
+var PIPING=[
+  {name:'Powder Blue Velvet', photo:'assets/piping-powder-blue.jpg'},
+  {name:'Dusty Rose Velvet',  photo:'assets/piping-dusty-rose.jpg'},
+  {name:'Other color',        other:true}
+];
 /* ---- end of the part to edit ---- */
 (function(){
   var $=function(id){return document.getElementById(id);}, form=$('order');
@@ -162,6 +170,7 @@ var FABRICS=[
     a.textContent=p.name; d.textContent=p.detail; a.append(d); b.textContent='$'+p.price; x[1].append(a,b); $('products').append(x[0]);
   });
   FABRICS.forEach(function(f,i){ var x=radio('fabric',i,i===0); x[2].setAttribute('aria-label',f.name); if(f.photo) x[1].style.backgroundImage='url("'+f.photo+'")'; else { x[1].className='soon'; x[1].textContent='Photo soon'; } $('fabs').append(x[0]); });
+  PIPING.forEach(function(c,i){ var x=radio('piping',i,i===0); x[2].setAttribute('aria-label',c.name); if(c.photo) x[1].style.backgroundImage='url("'+c.photo+'")'; else { x[1].className='soon'; x[1].textContent=c.name; } $('pipes').append(x[0]); });
   function val(n){ var r=form.elements[n]; return r?r.value:''; }
   var shown=null;
   function gallery(p){
@@ -176,6 +185,7 @@ var FABRICS=[
     $('price').textContent='$'+p.price;
     $('split').textContent='$'+p.deposit+' deposit to start, then $'+(p.price-p.deposit)+' plus shipping before it ships.';
     $('fabhint').textContent=f?f.name:'';
+    var c=PIPING[val('piping')]; $('pipeset').hidden=p.piping===false; $('pipehint').textContent=c.name; $('pipebox').hidden=!c.other;
     $('sizehint').textContent=p.size; $('sizehint').hidden=!p.size;
     $('stainbox').hidden=val('stain')!=='Another color'; $('sizebox').hidden=val('size')!=='Custom';
   }
@@ -184,7 +194,7 @@ var FABRICS=[
     ev.preventDefault();
     var p=PRODUCTS[val('product')], f=FABRICS.length?FABRICS[val('fabric')]:null;
     var note=function(v,id){ var t=$(id).value.trim(); return v+(t&&!$(id).closest('.field').hidden?': '+t:''); };
-    var body=['Hi Ericka, I\u2019d like to order:','',p.name+' ($'+p.price+' plus shipping)'].concat(f?['Fabric: '+f.name]:[],['Stain: '+note(val('stain'),'stainnote'),'Size: '+note(val('size'),'sizenote'),'Zip code: '+$('zip').value.trim(),'','About my cat and my space:','']).join('\r\n');
+    var body=['Hi Ericka, I\u2019d like to order:','',p.name+' ($'+p.price+' plus shipping)'].concat(f?['Fabric: '+f.name]:[],p.piping===false?[]:['Piping: '+note(PIPING[val('piping')].name,'pipenote')],['Stain: '+note(val('stain'),'stainnote'),'Size: '+note(val('size'),'sizenote'),'Zip code: '+$('zip').value.trim(),'','About my cat and my space:','']).join('\r\n');
     location.href='mailto:madeandmeasuredhome@gmail.com?subject='+encodeURIComponent('Cat shelf order: '+p.name)+'&body='+encodeURIComponent(body);
   });
 })();
