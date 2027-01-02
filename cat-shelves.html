@@ -52,6 +52,7 @@ legend{padding:0;margin-bottom:12px;font-weight:600}
 .fabs .opt span{aspect-ratio:1;min-height:0;padding:0;background-size:cover;background-position:center;border:0}
 .fabs .opt input:checked+span{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
 .fabs .opt .soon{border:1.5px dashed #8b847a;justify-content:center;text-align:center;font-size:13px;line-height:1.25}
+.facts{margin:16px 0 0;padding:0 0 0 18px;display:grid;gap:6px;font-size:15px}.facts:empty{display:none}.facts li::marker{color:var(--accent)}
 .hint{margin:12px 0 0;font-size:14px;color:var(--muted)}
 .field{display:block;margin-top:10px}.field input{display:block;width:100%;margin-top:6px;min-height:48px;padding:0 14px;font:inherit;border:1.5px solid #8b847a;border-radius:0;background:#fffdf9;color:var(--ink)}
 .buy{border-top:1px solid var(--line);padding-top:22px;display:grid;gap:14px}
@@ -84,11 +85,13 @@ legend{padding:0;margin-bottom:12px;font-weight:600}
   <form class="panel" id="order">
     <div><h1>made by hand. <em>meant to be napped on.</em></h1>
     <p class="lead">I make each one by hand to fit your space and your cat, so you get to pick the size, fabric, and stain color!</p></div>
-    <fieldset><legend>What you&rsquo;d like</legend><div class="stack" id="products"></div></fieldset>
+    <fieldset><legend>What you&rsquo;d like</legend><div class="stack" id="products"></div><ul class="facts" id="facts"></ul></fieldset>
     <fieldset><legend>Cushion fabric</legend><div class="fabs" id="fabs"></div><p class="hint" id="fabhint"></p></fieldset>
     <fieldset id="pipeset"><legend>Piping color</legend><div class="fabs" id="pipes"></div><p class="hint" id="pipehint"></p>
       <label class="field" id="pipebox" hidden>Which color?<input type="text" id="pipenote" autocomplete="off"></label></fieldset>
     <fieldset id="stainset"><legend>Wood stain</legend><div class="fabs" id="stains"></div><p class="hint" id="stainhint"></p></fieldset>
+    <fieldset id="brackset"><legend>Bracket color</legend><div class="fabs" id="bracks"></div><p class="hint" id="brackhint"></p>
+      <label class="field" id="brackbox" hidden>Which color?<input type="text" id="bracknote" autocomplete="off"></label></fieldset>
     <fieldset><legend>Size</legend><div class="two">
       <label class="opt"><input type="radio" name="size" value="As pictured" checked><span>As pictured</span></label>
       <label class="opt"><input type="radio" name="size" value="Custom"><span>Custom</span></label></div>
@@ -138,10 +141,17 @@ var SET_PHOTOS=[
 var CUBBY_PHOTOS=[
   ['assets/cubby.webp','The cubby with its two cushions and pillow. The gray fabric shown isn\u2019t available right now, and it has no piping. Yours can.','cut']
 ];
+// short details shown under the product list
+var SHELF_FACTS=[
+  'Velcro holds the cushion in place.',
+  'The cushion cover comes off and is washable.',
+  'The pair of brackets holds up to 80 lbs together. Mount them into wall studs, or use anchors rated for the shelf plus your cat.'
+];
 // photos: a list of [file, caption]. An empty list shows a "photo coming soon" spot.
+// facts: the details to show. brackets:true shows the bracket color choice.
 var PRODUCTS=[
-  {name:'Shelf and cushion',         detail:'Wall shelf with a fitted cushion',           price:225, deposit:150, photos:SHELF_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.'},
-  {name:'Shelf, cushion and bolster',detail:'The full set, with a tufted bolster pillow', price:275, deposit:150, photos:SET_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.'},
+  {name:'Shelf and cushion',         detail:'Wall shelf with a fitted cushion',           price:225, deposit:150, photos:SHELF_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.', facts:SHELF_FACTS, brackets:true},
+  {name:'Shelf, cushion and bolster',detail:'The full set, with a tufted bolster pillow', price:275, deposit:150, photos:SET_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.', facts:SHELF_FACTS, brackets:true},
   {name:'Cubby with a cat window',   detail:'Comes with two cushions and a pillow',       price:375, deposit:200, photos:CUBBY_PHOTOS, size:''}
 ];
 // one line per fabric. To change a picture, replace the file in assets/ or its name here.
@@ -159,6 +169,13 @@ var PIPING=[
   {name:'Dusty Rose Velvet',  photo:'assets/piping-dusty-rose.jpg'},
   {name:'Other color',        other:true}
 ];
+// bracket colors, no extra charge. The one with other:true asks shoppers to type a color.
+var BRACKETS=[
+  {name:'Gold',  color:'#C6AC5E', note:'as pictured'},
+  {name:'Black', color:'#1B1A19'},
+  {name:'White', color:'#FFFFFF'},
+  {name:'Other color', other:true}
+];
 // wood finishes. note is optional and shows under the swatches.
 var STAINS=[
   {name:'Honey Pine',           photo:'assets/stain-honey-pine.jpg', note:'as pictured'},
@@ -175,6 +192,7 @@ var STAINS=[
   });
   FABRICS.forEach(function(f,i){ var x=radio('fabric',i,i===0); x[2].setAttribute('aria-label',f.name); if(f.photo) x[1].style.backgroundImage='url("'+f.photo+'")'; else { x[1].className='soon'; x[1].textContent='Photo soon'; } $('fabs').append(x[0]); });
   PIPING.forEach(function(c,i){ var x=radio('piping',i,i===0); x[2].setAttribute('aria-label',c.name); if(c.photo) x[1].style.backgroundImage='url("'+c.photo+'")'; else { x[1].className='soon'; x[1].textContent=c.name; } $('pipes').append(x[0]); });
+  BRACKETS.forEach(function(c,i){ var x=radio('bracket',i,i===0); x[2].setAttribute('aria-label',c.name); if(c.other){ x[1].className='soon'; x[1].textContent=c.name; } else { x[1].style.backgroundColor=c.color; x[1].style.border='1px solid var(--line)'; } $('bracks').append(x[0]); });
   STAINS.forEach(function(c,i){ var x=radio('stain',i,i===0); x[2].setAttribute('aria-label',c.name); x[1].style.backgroundImage='url("'+c.photo+'")'; $('stains').append(x[0]); });
   function val(n){ var r=form.elements[n]; return r?r.value:''; }
   var shown=null;
@@ -186,10 +204,11 @@ var STAINS=[
   }
   function paint(){
     var p=PRODUCTS[val('product')], f=FABRICS.length?FABRICS[val('fabric')]:null;
-    if(shown!==p){ shown=p; gallery(p); }
+    if(shown!==p){ shown=p; gallery(p); $('facts').textContent=''; (p.facts||[]).forEach(function(t){ var li=document.createElement('li'); li.textContent=t; $('facts').append(li); }); }
     $('price').textContent='$'+p.price;
     $('split').textContent='$'+p.deposit+' deposit to start, then $'+(p.price-p.deposit)+' plus shipping before it ships.';
     $('fabhint').textContent=f?f.name:'';
+    var k=BRACKETS[val('bracket')]; $('brackset').hidden=!p.brackets; $('brackhint').textContent=k.name+(k.note?', '+k.note:''); $('brackbox').hidden=!k.other;
     var c=PIPING[val('piping')]; $('pipehint').textContent=c.name; $('pipebox').hidden=!c.other;
     $('sizehint').textContent=p.size; $('sizehint').hidden=!p.size;
     var w=STAINS[val('stain')]; $('stainhint').textContent=w.name+(w.note?', '+w.note:''); $('sizebox').hidden=val('size')!=='Custom';
@@ -199,7 +218,7 @@ var STAINS=[
     ev.preventDefault();
     var p=PRODUCTS[val('product')], f=FABRICS.length?FABRICS[val('fabric')]:null;
     var note=function(v,id){ var t=$(id).value.trim(); return v+(t&&!$(id).closest('.field').hidden?': '+t:''); };
-    var body=['Hi Ericka, I\u2019d like to order:','',p.name+' ($'+p.price+' plus shipping)'].concat(f?['Fabric: '+f.name]:[],['Piping: '+note(PIPING[val('piping')].name,'pipenote')],['Stain: '+STAINS[val('stain')].name,'Size: '+note(val('size'),'sizenote'),'Zip code: '+$('zip').value.trim(),'','About my cat and my space:','']).join('\r\n');
+    var body=['Hi Ericka, I\u2019d like to order:','',p.name+' ($'+p.price+' plus shipping)'].concat(f?['Fabric: '+f.name]:[],['Piping: '+note(PIPING[val('piping')].name,'pipenote')],['Stain: '+STAINS[val('stain')].name],p.brackets?['Brackets: '+note(BRACKETS[val('bracket')].name,'bracknote')]:[],['Size: '+note(val('size'),'sizenote'),'Zip code: '+$('zip').value.trim(),'','About my cat and my space:','']).join('\r\n');
     location.href='mailto:madeandmeasuredhome@gmail.com?subject='+encodeURIComponent('Cat shelf order: '+p.name)+'&body='+encodeURIComponent(body);
   });
 })();
