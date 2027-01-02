@@ -49,6 +49,9 @@ legend{padding:0;margin-bottom:12px;font-weight:600}legend span{font-weight:400}
 .opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
 .stack{display:grid;gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fabs{display:grid;grid-template-columns:repeat(5,minmax(0,76px));gap:10px}
+/* six fabrics: one row on computers, two rows of three on phones */
+#fabs{grid-template-columns:repeat(6,minmax(0,76px))}
+@media (max-width:480px){#fabs{grid-template-columns:repeat(3,calc((100% - 40px)/5))}}
 .fabs .opt span{aspect-ratio:1;min-height:0;padding:0;background-size:cover;background-position:center;border:0}
 .fabs .opt input:checked+span{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
 .fabs .opt .soon{border:1.5px dashed #8b847a;justify-content:center;text-align:center;font-size:13px;line-height:1.25}
@@ -89,7 +92,8 @@ legend{padding:0;margin-bottom:12px;font-weight:600}legend span{font-weight:400}
     <p class="lead">Built to order for your space and your cat. Choose the size, fabric, piping, stain and brackets.</p>
     <p class="lead" id="facts"></p></div>
     <fieldset><legend>Choose your piece</legend><div class="stack" id="products"></div></fieldset>
-    <fieldset><legend>Cushion fabric: <span id="fabhint"></span></legend><div class="fabs" id="fabs"></div></fieldset>
+    <fieldset><legend>Cushion fabric: <span id="fabhint"></span></legend><div class="fabs" id="fabs"></div>
+      <label class="field" id="fabbox" hidden>Which fabric or color?<input type="text" id="fabnote" autocomplete="off"></label></fieldset>
     <fieldset id="pipeset"><legend>Piping color: <span id="pipehint"></span></legend><div class="fabs" id="pipes"></div>
       <label class="field" id="pipebox" hidden>Which color?<input type="text" id="pipenote" autocomplete="off"></label></fieldset>
     <fieldset id="stainset"><legend>Wood stain: <span id="stainhint"></span></legend><div class="fabs" id="stains"></div>
@@ -154,13 +158,14 @@ var PRODUCTS=[
   {name:'Cubby with a cat window',   detail:'Comes with two cushions and a pillow',       price:375, deposit:200, photos:CUBBY_PHOTOS, size:'', facts:CUBBY_FACTS}
 ];
 // one line per fabric. To change a picture, replace the file in assets/ or its name here.
-// An empty photo shows a dashed "photo soon" square that shoppers can still pick.
+// The one with other:true asks shoppers to type a fabric or color. An empty photo shows a dashed "photo soon" square that shoppers can still pick.
 var FABRICS=[
   {name:'Leopard',         photo:'assets/fabric-leopard.jpg'},
   {name:'Geometric Denim', photo:'assets/fabric-geometric-denim.jpg'},
   {name:'Chartreuse',      photo:'assets/fabric-chartreuse.jpg'},
   {name:'Rainbow Tie-Dye', photo:'assets/fabric-rainbow-tie-dye.jpg'},
-  {name:'Cat Tapestry',    photo:'assets/fabric-cat-tapestry.jpg'}
+  {name:'Cat Tapestry',    photo:'assets/fabric-cat-tapestry.jpg'},
+  {name:'Other', other:true}
 ];
 // the trim around the cushion edge. The one with other:true asks shoppers to type a color.
 var PIPING=[
@@ -190,7 +195,7 @@ var STAINS=[
     var x=radio('product',i,i===1), a=document.createElement('div'), d=document.createElement('small'), b=document.createElement('b');
     a.textContent=p.name; d.textContent=p.detail; a.append(d); b.textContent='$'+p.price; x[1].append(a,b); $('products').append(x[0]);
   });
-  FABRICS.forEach(function(f,i){ var x=radio('fabric',i,i===0); x[2].setAttribute('aria-label',f.name); if(f.photo) x[1].style.backgroundImage='url("'+f.photo+'")'; else { x[1].className='soon'; x[1].textContent='Photo soon'; } $('fabs').append(x[0]); });
+  FABRICS.forEach(function(f,i){ var x=radio('fabric',i,i===0); x[2].setAttribute('aria-label',f.name); if(f.photo) x[1].style.backgroundImage='url("'+f.photo+'")'; else { x[1].className='soon'; x[1].textContent=f.other?f.name:'Photo soon'; } $('fabs').append(x[0]); });
   PIPING.forEach(function(c,i){ var x=radio('piping',i,i===0); x[2].setAttribute('aria-label',c.name); if(c.photo) x[1].style.backgroundImage='url("'+c.photo+'")'; else { x[1].className='soon'; x[1].textContent=c.name; } $('pipes').append(x[0]); });
   BRACKETS.forEach(function(c,i){ var x=radio('bracket',i,i===0); x[2].setAttribute('aria-label',c.name); if(c.other){ x[1].className='soon'; x[1].textContent=c.name; } else { x[1].style.backgroundColor=c.color; if(c.photo) x[1].style.backgroundImage='url('+c.photo+')'; x[1].style.border='1px solid var(--line)'; } $('bracks').append(x[0]); });
   STAINS.forEach(function(c,i){ var x=radio('stain',i,i===0); x[2].setAttribute('aria-label',c.name); if(c.photo) x[1].style.backgroundImage='url("'+c.photo+'")'; else { x[1].className='soon'; x[1].textContent=c.name; } $('stains').append(x[0]); });
@@ -207,7 +212,7 @@ var STAINS=[
     if(shown!==p){ shown=p; gallery(p); $('facts').textContent=p.facts||''; }
     var custom=val('size')==='Custom'; $('price').textContent=(custom?'From $':'$')+p.price;
     $('split').hidden=custom; $('split').textContent='$'+p.deposit+' deposit to start, then $'+(p.price-p.deposit)+' plus shipping before it ships.';
-    $('fabhint').textContent=f?f.name:'';
+    $('fabhint').textContent=f?f.name:''; $('fabbox').hidden=!(f&&f.other);
     var k=BRACKETS[val('bracket')]; $('brackhint').textContent=k.name; $('brackbox').hidden=!k.other;
     var c=PIPING[val('piping')]; $('pipehint').textContent=c.name; $('pipebox').hidden=!c.other;
     var z=custom?'I\u2019ll quote custom sizes by email.':p.size; $('sizehint').textContent=z; $('sizehint').hidden=!z;
@@ -218,7 +223,7 @@ var STAINS=[
     ev.preventDefault();
     var p=PRODUCTS[val('product')], f=FABRICS.length?FABRICS[val('fabric')]:null;
     var note=function(v,id){ var t=$(id).value.trim(); return v+(t&&!$(id).closest('.field').hidden?': '+t:''); };
-    var body=['Hi Ericka, I\u2019d like to order:','',p.name+(val('size')==='Custom'?' (from $':' ($')+p.price+' plus shipping)'].concat(f?['Fabric: '+f.name]:[],['Piping: '+note(PIPING[val('piping')].name,'pipenote')],['Stain: '+note(STAINS[val('stain')].name,'stainnote')],['Brackets: '+note(BRACKETS[val('bracket')].name,'bracknote')],['Size: '+note(val('size'),'sizenote'),'Zip code: '+$('zip').value.trim(),'','About my cat and my space:','']).join('\r\n');
+    var body=['Hi Ericka, I\u2019d like to order:','',p.name+(val('size')==='Custom'?' (from $':' ($')+p.price+' plus shipping)'].concat(f?['Fabric: '+note(f.name,'fabnote')]:[],['Piping: '+note(PIPING[val('piping')].name,'pipenote')],['Stain: '+note(STAINS[val('stain')].name,'stainnote')],['Brackets: '+note(BRACKETS[val('bracket')].name,'bracknote')],['Size: '+note(val('size'),'sizenote'),'Zip code: '+$('zip').value.trim(),'','About my cat and my space:','']).join('\r\n');
     location.href='mailto:hello@mademeasured.studio?subject='+encodeURIComponent('Cat shelf order: '+p.name)+'&body='+encodeURIComponent(body);
   });
 })();
