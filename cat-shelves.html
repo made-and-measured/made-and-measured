@@ -138,13 +138,13 @@ var SET_PHOTOS=[
 ].concat(DETAILS);
 // to change the cubby picture, replace assets/cubby.jpg. '1/1' shows a photo as a square.
 var CUBBY_PHOTOS=[
-  ['assets/cubby.jpg','The cubby with its two cushions and pillow. The gray fabric shown isn\u2019t available right now.','1/1']
+  ['assets/cubby.jpg','The cubby with its two cushions and pillow. The gray fabric shown isn\u2019t available right now, and it has no piping. Yours can.','1/1']
 ];
 // photos: a list of [file, caption]. An empty list shows a "photo coming soon" spot.
 var PRODUCTS=[
   {name:'Shelf and cushion',         detail:'Wall shelf with a fitted cushion',           price:225, deposit:150, photos:SHELF_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.'},
   {name:'Shelf, cushion and bolster',detail:'The full set, with a tufted bolster pillow', price:275, deposit:150, photos:SET_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.'},
-  {name:'Cubby with a cat window',   detail:'Comes with two cushions and a pillow',       price:375, deposit:200, photos:CUBBY_PHOTOS, size:'', piping:false}
+  {name:'Cubby with a cat window',   detail:'Comes with two cushions and a pillow',       price:375, deposit:200, photos:CUBBY_PHOTOS, size:''}
 ];
 // one line per fabric. To change a picture, replace the file in assets/ or its name here.
 // An empty photo shows a dashed "photo soon" square that shoppers can still pick.
@@ -185,7 +185,7 @@ var PIPING=[
     $('price').textContent='$'+p.price;
     $('split').textContent='$'+p.deposit+' deposit to start, then $'+(p.price-p.deposit)+' plus shipping before it ships.';
     $('fabhint').textContent=f?f.name:'';
-    var c=PIPING[val('piping')]; $('pipeset').hidden=p.piping===false; $('pipehint').textContent=c.name; $('pipebox').hidden=!c.other;
+    var c=PIPING[val('piping')]; $('pipehint').textContent=c.name; $('pipebox').hidden=!c.other;
     $('sizehint').textContent=p.size; $('sizehint').hidden=!p.size;
     $('stainbox').hidden=val('stain')!=='Another color'; $('sizebox').hidden=val('size')!=='Custom';
   }
@@ -194,7 +194,7 @@ var PIPING=[
     ev.preventDefault();
     var p=PRODUCTS[val('product')], f=FABRICS.length?FABRICS[val('fabric')]:null;
     var note=function(v,id){ var t=$(id).value.trim(); return v+(t&&!$(id).closest('.field').hidden?': '+t:''); };
-    var body=['Hi Ericka, I\u2019d like to order:','',p.name+' ($'+p.price+' plus shipping)'].concat(f?['Fabric: '+f.name]:[],p.piping===false?[]:['Piping: '+note(PIPING[val('piping')].name,'pipenote')],['Stain: '+note(val('stain'),'stainnote'),'Size: '+note(val('size'),'sizenote'),'Zip code: '+$('zip').value.trim(),'','About my cat and my space:','']).join('\r\n');
+    var body=['Hi Ericka, I\u2019d like to order:','',p.name+' ($'+p.price+' plus shipping)'].concat(f?['Fabric: '+f.name]:[],['Piping: '+note(PIPING[val('piping')].name,'pipenote')],['Stain: '+note(val('stain'),'stainnote'),'Size: '+note(val('size'),'sizenote'),'Zip code: '+$('zip').value.trim(),'','About my cat and my space:','']).join('\r\n');
     location.href='mailto:madeandmeasuredhome@gmail.com?subject='+encodeURIComponent('Cat shelf order: '+p.name)+'&body='+encodeURIComponent(body);
   });
 })();
