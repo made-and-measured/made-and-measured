@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Cushioned wall shelves for cats, built and sewn by hand in San Diego to fit your space and your cat. Pick the size, fabric and stain color.">
+<meta name="theme-color" content="#F5F2EC">
+<title>Handmade Cat Shelves · Made &amp; Measured Studio</title>
+<link rel="canonical" href="https://mademeasured.studio/cat-shelves.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Made &amp; Measured Studio">
+<meta property="og:title" content="Handmade Cat Shelves · Made &amp; Measured Studio">
+<meta property="og:description" content="Cushioned wall shelves for cats, built and sewn by hand in San Diego to fit your space and your cat. Pick the size, fabric and stain color.">
+<meta property="og:url" content="https://mademeasured.studio/cat-shelves.html">
+<meta property="og:image" content="https://mademeasured.studio/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cowhide knot bag with red beaded fringe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mademeasured.studio/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,500;1,400&amp;family=Julius+Sans+One&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.shop{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);gap:56px;max-width:1360px;margin:0 auto;padding:12px 40px 64px;align-items:start}
+.gallery{position:sticky;top:20px;min-width:0}
+.stage{background:var(--sage);aspect-ratio:5/4;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage img{width:100%;height:100%;object-fit:cover}
+.stage.cut{background:none;aspect-ratio:1320/1180}.stage.cut img{object-fit:contain}
+.capt{margin:10px 0;font-size:14px;color:var(--muted);min-height:1.5em}
+.thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.thumbs button{padding:0;border:0;background:none;cursor:pointer;aspect-ratio:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.empty{padding:0 24px;text-align:center;font-size:18px;color:var(--forest)}
+.panel{display:flex;flex-direction:column;gap:28px}
+.panel h1{font-size:clamp(34px,3.9vw,54px)}
+.panel h1 em{display:block}
+.lead{margin:14px 0 0;font-size:17px;color:var(--muted);max-width:46ch}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:12px;font-weight:600}legend span{font-weight:400}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:12px 18px;border:1.5px solid var(--line);background:transparent}
+.opt small{display:block;font-size:14px;color:var(--muted)}
+.opt b{font-weight:600}
+.opt input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
+.stack{display:grid;gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fabs{display:grid;grid-template-columns:repeat(5,minmax(0,76px));gap:10px}
+/* six fabrics: one row on computers, two rows of three on phones */
+#fabs{grid-template-columns:repeat(6,minmax(0,76px))}
+@media (max-width:480px){#fabs{grid-template-columns:repeat(3,calc((100% - 40px)/5))}}
+.fabs .opt span{aspect-ratio:1;min-height:0;padding:0;background-size:cover;background-position:center;border:0}
+.fabs .opt input:checked+span{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+.fabs .opt .soon{border:1.5px dashed #8b847a;justify-content:center;text-align:center;font-size:13px;line-height:1.25}
+.lead+.lead{margin-top:10px}.lead:empty{display:none}
+.hint{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.field{display:block;margin-top:10px}.field input{display:block;width:100%;margin-top:6px;min-height:48px;padding:0 14px;font:inherit;border:1.5px solid #8b847a;border-radius:0;background:#fffdf9;color:var(--ink)}
+.buy{border-top:1px solid var(--line);padding-top:22px;display:grid;gap:14px}
+.sum{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.sum strong{font-size:30px;font-weight:600}
+.buy p{margin:0}.buy .btn{width:100%;min-height:60px;font:600 18px/1 Archivo,"Helvetica Neue",Arial,sans-serif}
+.terms{background:var(--sand)}
+.terms>div{max-width:1360px;margin:0 auto;padding:64px 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
+.terms h2{grid-column:1/-1;font-size:clamp(32px,3.4vw,46px)}
+.terms h3{font:600 16px/1.4 Archivo,sans-serif;margin-bottom:6px}
+.terms p{margin:0;max-width:52ch}
+/* wide screens: the logo, menu and footer line up with the photos and text */
+@media (min-width:1360px){.top,.foot{padding-left:calc(50% - 640px);padding-right:calc(50% - 640px)}}
+[hidden]{display:none!important}
+@media (max-width:900px){
+  .shop{grid-template-columns:1fr;gap:28px;padding:0 20px 48px}
+  .gallery{position:static}
+  .stage{margin:0 -20px}
+  .thumbs{display:flex;overflow-x:auto;margin:0 -20px;padding:4px 20px}.thumbs button{flex:0 0 64px}
+  .terms>div{padding:48px 20px;grid-template-columns:1fr;gap:26px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Made and Measured, home"><img src="assets/logo.webp" alt="" width="42" height="38"><span class="cap">Made &amp; Measured</span></a>
+  <nav aria-label="Shop"><a class="cap" href="bags.html">Bags</a><a class="cap" href="cat-shelves.html" aria-current="page">Cat shelves</a></nav>
+</header>
+<main>
+<div class="shop">
+  <div class="gallery"><div class="stage"><img id="shot" alt="" width="1300" height="1300"><p class="empty" id="empty" hidden>Photo coming soon</p></div><p class="capt" id="capt" aria-live="polite"></p><div class="thumbs" id="thumbs"></div></div>
+  <form class="panel" id="order">
+    <div><h1>made by hand. <em>meant to be napped on.</em></h1>
+    <p class="lead">Built to order for your space and your cat. Choose the size, fabric, piping, stain and brackets.</p>
+    <p class="lead" id="facts"></p></div>
+    <fieldset><legend>Choose your piece</legend><div class="stack" id="products"></div></fieldset>
+    <fieldset><legend>Cushion fabric: <span id="fabhint"></span></legend><div class="fabs" id="fabs"></div>
+      <label class="field" id="fabbox" hidden>Which fabric or color?<input type="text" id="fabnote" autocomplete="off"></label></fieldset>
+    <fieldset id="pipeset"><legend>Piping color: <span id="pipehint"></span></legend><div class="fabs" id="pipes"></div>
+      <label class="field" id="pipebox" hidden>Which color?<input type="text" id="pipenote" autocomplete="off"></label></fieldset>
+    <fieldset id="stainset"><legend>Wood stain: <span id="stainhint"></span></legend><div class="fabs" id="stains"></div>
+      <label class="field" id="stainbox" hidden>Which color?<input type="text" id="stainnote" autocomplete="off"></label></fieldset>
+    <fieldset id="brackset"><legend>Bracket color: <span id="brackhint"></span></legend><div class="fabs" id="bracks"></div>
+      <label class="field" id="brackbox" hidden>Which color?<input type="text" id="bracknote" autocomplete="off"></label></fieldset>
+    <fieldset><legend>Size</legend><div class="two">
+      <label class="opt"><input type="radio" name="size" value="As pictured" checked><span>As pictured</span></label>
+      <label class="opt"><input type="radio" name="size" value="Custom"><span>Custom</span></label></div>
+      <p class="hint" id="sizehint"></p>
+      <label class="field" id="sizebox" hidden>What size do you need?<input type="text" id="sizenote" autocomplete="off"></label></fieldset>
+    <div class="buy">
+      <div class="sum"><strong id="price"></strong><span>plus shipping</span></div>
+      <p id="split"></p>
+      <label class="field" style="margin:0">Your zip code, for a shipping quote<input type="text" id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10"></label>
+      <button class="btn" type="submit">Email my order</button>
+      <p class="hint" style="margin:0">This opens an email to me with your choices filled in. You don&rsquo;t pay anything yet.</p>
+    </div>
+  </form>
+</div>
+<section class="terms" aria-labelledby="t"><div>
+  <h2 id="t">before you order</h2>
+  <div><h3>Made to order</h3><p>Each piece takes 4&ndash;6 weeks to make, or 6&ndash;8 weeks when orders overlap.</p></div>
+  <div><h3>Deposit and balance</h3><p>A deposit gets your order started. The rest, plus shipping, is due before it ships. Larger sizes and pricier fabrics or brackets cost more.</p></div>
+  <div><h3>Final sale</h3><p>Because each piece is made for you, all sales are final. The deposit is non-refundable once materials are bought.</p></div>
+  <div><h3>Shipping</h3><p>Shipping is quoted by zip code, and I&rsquo;ll give you the cost before you pay.</p></div>
+</div></section>
+</main>
+<footer class="foot">
+  <p>Every shelf is built and sewn by hand by Ericka in San Diego, California.</p>
+  <div><a href="mailto:madeandmeasuredhome@gmail.com">Email</a><a href="https://www.instagram.com/madeandmeasured.studio/" target="_blank" rel="noopener">Instagram</a></div>
+</footer>
+<script>
+/* ---- EDIT HERE: prices, photos and fabrics ---- */
+var DETAILS=[
+  ['assets/shelf-bracket.jpg','Gold metal brackets'],
+  ['assets/shelf-zipper.jpg','Zippered cushion cover'],
+  ['assets/shelf-strips.jpg','Velcro holds the cushion to the shelf']
+];
+var SHELF_PHOTOS=[
+  ['assets/shelf-cushion-only.jpg','The shelf with its cushion']
+].concat(DETAILS);
+var SET_PHOTOS=[
+  ['assets/shelf-set-angle.jpg','The full set, with the bolster'],
+  ['assets/shelf-set-front.jpg','The full set from the front'],
+  ['assets/shelf-set-side.jpg','The full set from the side'],
+  ['assets/shelf-bolster.jpg','Tufted velvet bolster with twisted cord trim'],
+  ['assets/shelf-cushion-label.jpg','Piped box cushion']
+].concat(DETAILS);
+// to change the cubby picture, replace assets/cubby.webp. 'cut' shows a picture with no background straight on the page.
+var CUBBY_PHOTOS=[
+  ['assets/cubby.webp','Gray fabric shown is not currently available. Piping can be added.','cut']
+];
+// short details shown under the intro
+var SHELF_FACTS='Velcro holds the cushion in place, and the cover comes off for washing. The pair of brackets holds up to 80 lbs.';
+var CUBBY_FACTS='Velcro holds the cushions in place, and the covers come off for washing. The pair of brackets holds up to 80 lbs.';
+// photos: a list of [file, caption]. An empty list shows a "photo coming soon" spot.
+// facts: the details to show.
+var PRODUCTS=[
+  {name:'Shelf and cushion',         detail:'Wall shelf with a fitted cushion',           price:225, deposit:150, photos:SHELF_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.', facts:SHELF_FACTS},
+  {name:'Shelf, cushion and bolster',detail:'The full set, with a tufted bolster pillow', price:275, deposit:150, photos:SET_PHOTOS, size:'Pictured: about 27\u2033 wide \u00d7 11\u2033 deep.', facts:SHELF_FACTS},
+  {name:'Cubby with a cat window',   detail:'Comes with two cushions and a pillow',       price:375, deposit:200, photos:CUBBY_PHOTOS, size:'', facts:CUBBY_FACTS}
+];
+// one line per fabric. To change a picture, replace the file in assets/ or its name here.
+// The one with other:true asks shoppers to type a fabric or color. An empty photo shows a dashed "photo soon" square that shoppers can still pick.
+var FABRICS=[
+  {name:'Leopard',         photo:'assets/fabric-leopard.jpg'},
+  {name:'Geometric Denim', photo:'assets/fabric-geometric-denim.jpg'},
+  {name:'Chartreuse',      photo:'assets/fabric-chartreuse.jpg'},
+  {name:'Rainbow Tie-Dye', photo:'assets/fabric-rainbow-tie-dye.jpg'},
+  {name:'Cat Tapestry',    photo:'assets/fabric-cat-tapestry.jpg'},
+  {name:'Other', other:true}
+];
+// the trim around the cushion edge. The one with other:true asks shoppers to type a color.
+var PIPING=[
+  {name:'Powder Blue Velvet', photo:'assets/piping-powder-blue.jpg'},
+  {name:'Dusty Rose Velvet',  photo:'assets/piping-dusty-rose.jpg'},
+  {name:'Other color',        other:true}
+];
+// bracket colors, no extra charge. photo is optional and covers the plain color. The one with other:true asks shoppers to type a color.
+var BRACKETS=[
+  {name:'Gold',  color:'#C2A45E', photo:'assets/bracket-gold.jpg'},
+  {name:'Black', color:'#1B1A19'},
+  {name:'White', color:'#FFFFFF'},
+  {name:'Other color', other:true}
+];
+// wood finishes. The one with other:true asks shoppers to type a color.
+var STAINS=[
+  {name:'Honey Pine',           photo:'assets/stain-honey-pine.jpg'},
+  {name:'Dark Walnut',          photo:'assets/stain-dark-walnut.jpg'},
+  {name:'Natural (clear coat)', photo:'assets/stain-natural.jpg'},
+  {name:'Other color',          other:true}
+];
+/* ---- end of the part to edit ---- */
+(function(){
+  var $=function(id){return document.getElementById(id);}, form=$('order');
+  function radio(name,i,checked){ var l=document.createElement('label'); l.className='opt'; var r=document.createElement('input'); r.type='radio'; r.name=name; r.value=i; r.checked=checked; var s=document.createElement('span'); l.append(r,s); return [l,s,r]; }
+  PRODUCTS.forEach(function(p,i){
+    var x=radio('product',i,i===1), a=document.createElement('div'), d=document.createElement('small'), b=document.createElement('b');
+    a.textContent=p.name; d.textContent=p.detail; a.append(d); b.textContent='$'+p.price; x[1].append(a,b); $('products').append(x[0]);
+  });
+  FABRICS.forEach(function(f,i){ var x=radio('fabric',i,i===0); x[2].setAttribute('aria-label',f.name); if(f.photo) x[1].style.backgroundImage='url("'+f.photo+'")'; else { x[1].className='soon'; x[1].textContent=f.other?f.name:'Photo soon'; } $('fabs').append(x[0]); });
+  PIPING.forEach(function(c,i){ var x=radio('piping',i,i===0); x[2].setAttribute('aria-label',c.name); if(c.photo) x[1].style.backgroundImage='url("'+c.photo+'")'; else { x[1].className='soon'; x[1].textContent=c.name; } $('pipes').append(x[0]); });
+  BRACKETS.forEach(function(c,i){ var x=radio('bracket',i,i===0); x[2].setAttribute('aria-label',c.name); if(c.other){ x[1].className='soon'; x[1].textContent=c.name; } else { x[1].style.backgroundColor=c.color; if(c.photo) x[1].style.backgroundImage='url('+c.photo+')'; x[1].style.border='1px solid var(--line)'; } $('bracks').append(x[0]); });
+  STAINS.forEach(function(c,i){ var x=radio('stain',i,i===0); x[2].setAttribute('aria-label',c.name); if(c.photo) x[1].style.backgroundImage='url("'+c.photo+'")'; else { x[1].className='soon'; x[1].textContent=c.name; } $('stains').append(x[0]); });
+  function val(n){ var r=form.elements[n]; return r?r.value:''; }
+  var shown=null;
+  function gallery(p){
+    var has=p.photos.length>0, t=$('thumbs'); t.textContent=''; $('shot').hidden=!has; $('empty').hidden=has; $('capt').textContent=''; t.hidden=p.photos.length<2;
+    function show(n){ $('shot').src=p.photos[n][0]; $('shot').alt=p.photos[n][1]; $('shot').parentNode.classList.toggle('cut',p.photos[n][2]==='cut'); $('capt').textContent=p.photos[n][1]; [].forEach.call(t.children,function(b,m){ b.setAttribute('aria-pressed',m===n); }); }
+    p.photos.forEach(function(ph,n){ var b=document.createElement('button'), im=document.createElement('img'); b.type='button'; im.src=ph[0]; im.alt=ph[1]; b.append(im); b.addEventListener('click',function(){ show(n); }); t.append(b); });
+    if(has) show(0);
+  }
+  function paint(){
+    var p=PRODUCTS[val('product')], f=FABRICS.length?FABRICS[val('fabric')]:null;
+    if(shown!==p){ shown=p; gallery(p); $('facts').textContent=p.facts||''; }
+    var custom=val('size')==='Custom'; $('price').textContent=(custom?'From $':'$')+p.price;
+    $('split').hidden=custom; $('split').textContent='$'+p.deposit+' deposit to start, then $'+(p.price-p.deposit)+' plus shipping before it ships.';
+    $('fabhint').textContent=f?f.name:''; $('fabbox').hidden=!(f&&f.other);
+    var k=BRACKETS[val('bracket')]; $('brackhint').textContent=k.name; $('brackbox').hidden=!k.other;
+    var c=PIPING[val('piping')]; $('pipehint').textContent=c.name; $('pipebox').hidden=!c.other;
+    var z=custom?'I\u2019ll quote custom sizes by email.':p.size; $('sizehint').textContent=z; $('sizehint').hidden=!z;
+    var w=STAINS[val('stain')]; $('stainhint').textContent=w.name; $('stainbox').hidden=!w.other; $('sizebox').hidden=!custom;
+  }
+  form.addEventListener('change',paint); paint();
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var p=PRODUCTS[val('product')], f=FABRICS.length?FABRICS[val('fabric')]:null;
+    var note=function(v,id){ var t=$(id).value.trim(); return v+(t&&!$(id).closest('.field').hidden?': '+t:''); };
+    var body=['Hi Ericka, I\u2019d like to order:','',p.name+(val('size')==='Custom'?' (from $':' ($')+p.price+' plus shipping)'].concat(f?['Fabric: '+note(f.name,'fabnote')]:[],['Piping: '+note(PIPING[val('piping')].name,'pipenote')],['Stain: '+note(STAINS[val('stain')].name,'stainnote')],['Brackets: '+note(BRACKETS[val('bracket')].name,'bracknote')],['Size: '+note(val('size'),'sizenote'),'Zip code: '+$('zip').value.trim(),'','About my cat and my space:','']).join('\r\n');
+    location.href='mailto:madeandmeasuredhome@gmail.com?subject='+encodeURIComponent('Cat shelf order: '+p.name)+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
