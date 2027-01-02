@@ -28,9 +28,10 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
 main{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr}
 .door{display:flex;flex-direction:column;text-decoration:none;min-width:0;min-height:520px;color:var(--paper)}
 .pic{flex:1 1 0;min-height:0;position:relative;overflow:hidden;background:var(--sage)}
-.pic img,.pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.bags .pic img{object-position:50% 55%}
 .shelves .pic img{object-position:50% 68%}
-.door:hover .pic img,.door:hover .pic video{transform:scale(1.025)}
+.door:hover .pic img{transform:scale(1.025)}
 .say{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 20px;padding:32px 40px 36px;background:var(--ink)}
 .shelves .say{background:var(--forest)}
 .say h2{font-size:clamp(30px,3.1vw,46px)}
@@ -52,7 +53,7 @@ main{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr}
   .say .btn{width:100%;padding:0 8px;letter-spacing:.1em;font-size:11.5px}
   .shelves .pic img{object-position:92% 68%}
 }
-@media (prefers-reduced-motion:reduce){.pic img,.pic video{transition:none;transform:none!important}}
+@media (prefers-reduced-motion:reduce){.pic img{transition:none;transform:none!important}}
 </style>
 </head>
 <body>
@@ -63,7 +64,7 @@ main{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr}
 <h1 class="lead">made by hand.<span class="vh"> Knot bags and cat shelves by Made &amp; Measured</span></h1>
 <main>
   <a class="door bags" href="bags.html">
-    <div class="pic"><video muted loop playsinline preload="metadata" poster="assets/beach.jpg" src="assets/beach.mp4" aria-label="A knot bag held up against a beach sunset"></video></div>
+    <div class="pic"><img src="assets/bag-door.jpg" alt="A cowhide print knot bag with red beaded fringe, held up in front of green palm leaves" width="900" height="1200"></div>
     <div class="say"><div><h2><em>meant to be <span>carried.</span></em></h2><p>Knot bags from $125</p></div><span class="btn cap">Shop bags</span></div>
   </a>
   <a class="door shelves" href="cat-shelves.html">
@@ -75,13 +76,5 @@ main{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr}
   <p>Made by Ericka in San Diego, California.</p>
   <div><a href="mailto:madeandmeasuredhome@gmail.com">Email</a><a href="https://www.instagram.com/madeandmeasured.studio/" target="_blank" rel="noopener">Instagram</a></div>
 </footer>
-<script>
-// the beach clip plays by itself unless the visitor has asked for less motion
-(function(){
-  var v=document.querySelector('.bags video'), rm=matchMedia('(prefers-reduced-motion:reduce)');
-  function go(){ if(rm.matches){ v.pause(); return; } var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
-  go(); rm.addEventListener('change',go); addEventListener('touchstart',go,{passive:true,once:true});
-})();
-</script>
 </body>
 </html>

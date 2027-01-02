@@ -610,6 +610,8 @@ html.hb .word{top:58px!important}.word{transition:top .25s ease}
     </div>
   </section>
 
+  <figure class="beach"><video id="beach" muted loop playsinline preload="none" poster="assets/beach.jpg" src="assets/beach.mp4" width="540" height="720" aria-label="A knot bag held up against a beach sunset"></video><figcaption>One of a kind, sold</figcaption></figure>
+
   <nav class="icons" aria-label="Elsewhere">
     <a href="https://www.instagram.com/madeandmeasured.studio/" target="_blank" rel="noopener" aria-label="Instagram, @madeandmeasured.studio"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.35"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.05" fill="currentColor" stroke="none"/></svg></a>
     <a href="mailto:madeandmeasuredhome@gmail.com" aria-label="Email madeandmeasuredhome@gmail.com"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.35"><rect x="2.8" y="5.2" width="18.4" height="13.6" rx="2.2"/><path d="M3.4 7.2 12 13.2l8.6-6"/></svg></a>
@@ -1062,7 +1064,20 @@ els.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight*0.9){el.c
   .lead{text-align:center;font-size:clamp(20px,6.4vw,32px);white-space:nowrap;padding:4px 10px 6px}
 }
 @media (max-width:480px){.top .brand .cap{display:none}}
+/* the beach clip, below the options */
+.beach{position:relative;z-index:3;width:min(440px,calc(100% - 40px));margin:56px auto 64px}
+.beach video{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#E9E4DC}
+.beach figcaption{margin-top:12px;text-align:center;font-size:14px;color:var(--muted)}
 </style>
+<script>
+// the clip loads and plays only while it is on screen, and stays still if the visitor asked for less motion
+(function(){
+  var v=document.getElementById('beach'), rm=matchMedia('(prefers-reduced-motion:reduce)'), on=false;
+  function go(){ if(!on||rm.matches){ v.pause(); return; } var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ on=e[e.length-1].isIntersecting; go(); },{threshold:.2}).observe(v);
+  rm.addEventListener('change',go); addEventListener('touchstart',go,{passive:true,once:true});
+})();
+</script>
 
 <script>(function(){function f(){document.documentElement.classList.toggle('scr',scrollY>innerHeight*0.5);}addEventListener('scroll',f,{passive:true});f();})();</script>
 </html>
